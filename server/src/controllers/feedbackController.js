@@ -8,7 +8,8 @@ const feedbackController = {
                 name,
                 email,
                 message
-            })
+            });
+            res.send({ message: "Feedback recorded successfully" });
         } catch (error) {
             console.log(error)
         }
