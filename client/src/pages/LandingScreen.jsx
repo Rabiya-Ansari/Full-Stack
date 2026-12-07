@@ -8,20 +8,22 @@ const LandingScreen = () => {
   const [message, setMessage] = useState('')
   const BASE_URL = "http://localhost:3000"
 
+
   const handleSubmit = async (e) => {
     try {
-      e.preventDefault()
-      const response = await axios.post(`${BASE_URL}/addFeedback`, {
+      e.preventDefault();
+      const response = await axios.post(`${BASE_URL}/addfeedback`, {
         name,
         email,
         message
-      })
+      });
       console.log(response);
       setName("");
       setEmail("");
       setMessage("");
-    } catch (error) {
-      console.log(error);
+    }
+    catch (err) {
+      console.log(err);
     }
   }
   return (
@@ -47,7 +49,8 @@ const LandingScreen = () => {
             <textarea className="textarea" placeholder="Bio" value={message} onChange={(e) => setMessage(e.target.value)}></textarea>
             <p className="label">You can edit page title later on from settings</p>
           </fieldset>
-          <button className="btn btn-primary">SUBMIT</button>
+          <button type="submit" className="btn btn-primary">SUBMIT</button>
+
         </form>
       </div>
 
