@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import Hero from '../components/Hero'
-import FeedbackForm from '../components/FeedbackForm'
+import RecordedFeedback from '../components/RecordedFeedback'
 
 
 const LandingScreen = () => {
@@ -8,8 +8,7 @@ const LandingScreen = () => {
   return (
     <>
       <Hero />
-
-    <FeedbackForm/>
+      <RecordedFeedback/>
 
     </>
   )

@@ -11,9 +11,20 @@ const feedbackController = {
             });
             res.send({ message: "Feedback recorded successfully" });
         } catch (error) {
+            res.send({ message: "Feedback fetching",error });
             console.log(error)
         }
-    }
+    },
+     getFeedbacks: async (req, res) =>{
+        try {
+            const feedbacks= await Feedback.find()
+            res.send({ message: "Feedback fetching",feedbacks});
+
+        } catch (error) {
+            res.send({ message: error });
+            console.log(error);
+        }
+     }
 }
 
 export default feedbackController
