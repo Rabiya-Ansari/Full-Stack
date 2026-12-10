@@ -14,10 +14,9 @@ const AppLayout = () => {
             <li><Link to='/feedback'>FeedBack</Link></li>
             <li>
               <details>
-                <summary>Parent</summary>
+                <summary>Admin</summary>
                 <ul className="bg-base-100 rounded-t-none p-2">
-                  <li><a>Link 1</a></li>
-                  <li><a>Link 2</a></li>
+                  <li><Link to='/admin-listing'>Feedbacks</Link></li>
                 </ul>
               </details>
             </li>

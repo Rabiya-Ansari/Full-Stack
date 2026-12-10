@@ -18,24 +18,25 @@ const RecordedFeedback = () => {
         }
     }
 
-   useEffect(() => {
-      fetchFeedback()},[]);
+    useEffect(() => {
+        fetchFeedback()
+    }, []);
     return (
         <>
             <div className='grid grid-cols-1 gap-4 place-items-center md:grid-cols-3'>
-                {feedback.map((fb)=>(
+                {feedback.length > 0 ? feedback.map((fb) => (
                     <div className="card card-dash bg-base-100 w-96">
-                    <div className="card-body">
-                        <h2 className="card-title">{fb.name}</h2>
-                        <p>{fb.message}</p>
-                        <p>{fb.email}</p>
-                        <div className="card-actions justify-end">
-                            <button className="btn btn-primary">Buy Now</button>
+                        <div className="card-body">
+                            <h2 className="card-title">{fb.name}</h2>
+                            <p>{fb.message}</p>
+                            <p>{fb.email}</p>
+                            <div className="card-actions justify-end">
+                                <button className="btn btn-primary">Buy Now</button>
+                            </div>
                         </div>
                     </div>
-                </div>
-                ))}
-                
+                )) : <p>No Feddbacks</p>}
+
             </div>
         </>
     );

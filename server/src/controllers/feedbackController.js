@@ -11,7 +11,7 @@ const feedbackController = {
             });
             res.send({ message: "Feedback recorded successfully" });
         } catch (error) {
-            res.send({ message: "Feedback fetching",error });
+            res.send({ message: "Feedback added",error });
             console.log(error)
         }
     },
