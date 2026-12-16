@@ -4,10 +4,12 @@ import AppLayout from './layout/AppLayout'
 import LandingScreen from './pages/LandingScreen'
 import Feedback from './pages/Feedback'
 import AdminListing from './pages/AdminListing'
+import { Toaster } from 'react-hot-toast'
 
 const App = () => {
   return (
     <>
+    <Toaster/>
       <BrowserRouter>
         <Routes >
           <Route path='/' element={<AppLayout />}>

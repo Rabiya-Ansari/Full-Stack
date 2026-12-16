@@ -29,13 +29,7 @@ const Feedback = () => {
             console.log(err);
         }
     }
-    const editFeedback=async()=>{
-        try {
-            
-        } catch (error) {
-            
-        }
-    }
+    
     return (
         <>
             <div>

@@ -1,52 +1,64 @@
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
+import toast from 'react-hot-toast'
 
 const AdminListing = () => {
-    const [feedback, setFeedback] = useState([]);
-    const [editingId, setEditingId] = useState(null);
-    const [editFeedback, setEditFeedback] = useState({
-        name: "",
-        email: "",
-        message: ""
-    });
+    const [allFeedbacks, setAllFeedbacks] = useState([]);
+    const [editingID, setEditingID] = useState(null);
+    const [editFeedback, setEditFeedback] = useState({});
+
     const BASE_URL = "http://localhost:3000";
 
-    const fetchFeedback = async () => {
+    const fetchFeedbacks = async () => {
         try {
             const response = await axios.get(`${BASE_URL}/feedbacks`);
-            setFeedback(response.data.feedbacks);
-        } catch (error) {
-            console.log(error);
+            console.log(response.data.feedbacks);
+            setAllFeedbacks(response.data.feedbacks);
+        }
+        catch (err) {
+            console.log(err);
+        }
+    };
+
+    const handleEdit = (af) => {
+        setEditingID(af._id);
+        setEditFeedback(af);
+    };
+
+    const saveEdit = async (id) => {
+        try {
+            const response = await axios.put(`${BASE_URL}/feedbacks/${id}`, editFeedback);
+            console.log(response);
+            setEditingID(null);
+            toast.success(response.data.message);
+        }
+        catch (err) {
+            console.log(err);
+        }
+    };
+
+const deleteFeedback = async (id) => {
+        try {
+            const response = await axios.delete(`${BASE_URL}/feedbacks/${id}`);
+            console.log(response);
+            fetchFeedbacks();
+            toast.error(response.data.message);
+        }
+        catch (err) {
+            console.log(err);
+            
         }
     };
 
     useEffect(() => {
-        fetchFeedback();
-    }, []);
-    const handleEditClick = (ef) => {
-        setEditingId(ef._id);
-        setEditFeedback({
-            name: ef.name,
-            email: ef.email,
-            message: ef.message
-        });
-    };
-    console.log(editFeedback);
-
-    // const handleUpdate = async (id) => {
-    //     try {
-    //         await axios.put(`${BASE_URL}/feedbacks/${id}`, editFeedback);
-    //         setEditingId(null);
-    //         fetchFeedback();
-    //     } catch (error) {
-    //         console.log(error);
-    //     }
-    // };
+        fetchFeedbacks();
+    }, [editingID]);
 
     return (
-        <div>
-            <div className="overflow-x-auto">
-                <table className="table table-zebra">
+        <>
+            <div className="overflow-x-auto rounded-box  justify-self-center my-36">
+                <h1 className='text-center font-bold text-3xl mb-4'>Feedback List</h1>
+                <table className="table border border-base-content/5">
                     <thead>
                         <tr>
                             <th>Index</th>
@@ -57,85 +69,68 @@ const AdminListing = () => {
                         </tr>
                     </thead>
                     <tbody>
-                        {feedback.length > 0 ? feedback.map((ef, index) => (
-                            <tr key={ef._id}>
+                        {allFeedbacks.length > 0 ? allFeedbacks.map((af, index) => (
+                            <tr key={af._id}>
                                 <th>{index + 1}</th>
                                 <td>
-                                    {editingId === ef._id ? (
+                                    {editingID == af._id ? (
                                         <input
                                             type="text"
-                                            className="border border-gray-300 p-1 rounded"
+                                            className='border border-gray-300 p-3'
                                             value={editFeedback.name}
                                             onChange={(e) => setEditFeedback({ ...editFeedback, name: e.target.value })}
                                         />
                                     ) : (
-                                        ef.name
+                                        af.name
                                     )}
                                 </td>
                                 <td>
-                                    {editingId === ef._id ? (
+                                    {editingID == af._id ? (
                                         <input
                                             type="text"
-                                            className="border border-gray-300 p-1 rounded"
+                                            className='border border-gray-300 p-3'
                                             value={editFeedback.email}
                                             onChange={(e) => setEditFeedback({ ...editFeedback, email: e.target.value })}
                                         />
                                     ) : (
-                                        ef.email
+                                        af.email
                                     )}
                                 </td>
                                 <td>
-                                    {editingId === ef._id ? (
+                                    {editingID == af._id ? (
                                         <input
                                             type="text"
-                                            className="border border-gray-300 p-1 rounded"
+                                            className='border border-gray-300 p-3'
                                             value={editFeedback.message}
                                             onChange={(e) => setEditFeedback({ ...editFeedback, message: e.target.value })}
                                         />
                                     ) : (
-                                        ef.message
+                                        af.message
                                     )}
                                 </td>
-                                <td className="space-x-2">
-                                    {editingId === ef._id ? (
+                                <td>
+                                    {editingID == af._id ? (
                                         <>
-                                            <button 
-                                                className="btn btn-soft btn-success" 
-                                                onClick={() => handleUpdate(ef._id)}
-                                            >
-                                                Save
-                                            </button>
-                                            <button 
-                                                className="btn btn-soft btn-warning" 
-                                                onClick={() => setEditingId(null)}
-                                            >
-                                                Cancel
-                                            </button>
+                                            <button onClick={() => saveEdit(af._id)} className="btn btn-soft btn-success">Save</button>
+                                            <button className="btn btn-soft btn-warning" onClick={() => setEditingID(null)}>Cancel</button>
                                         </>
                                     ) : (
                                         <>
-                                            <button 
-                                                className="btn btn-soft btn-warning" 
-                                                onClick={() => handleEditClick(ef)}
-                                            >
-                                                Edit
-                                            </button>
-                                            <button className="btn btn-soft btn-error">
-                                                Delete
-                                            </button>
+                                            <button onClick={() => handleEdit(af)} className="btn btn-soft btn-info">Edit</button>
+                                            <button onClick={() => deleteFeedback(af._id)} className="btn btn-soft btn-error">Delete</button>
                                         </>
                                     )}
                                 </td>
                             </tr>
                         )) : (
                             <tr>
-                                <td colSpan="5" className="text-center">No feedback</td>
+                                <td colSpan={5} className="text-center">No Feedbacks</td>
                             </tr>
                         )}
                     </tbody>
                 </table>
             </div>
-        </div>
+        </>
     );
 };
 
