@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
-import Hero from '../components/Hero'
-import RecordedFeedback from '../components/RecordedFeedback'
+import Hero from '../blocks/Hero'
+import RecordedFeedback from '../blocks/RecordedFeedback'
 
 
 const LandingScreen = () => {
