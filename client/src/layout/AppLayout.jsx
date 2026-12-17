@@ -12,6 +12,7 @@ const AppLayout = () => {
           <ul className="menu menu-horizontal px-1">
             <li><Link to='/'>Home</Link></li>
             <li><Link to='/feedback'>FeedBack</Link></li>
+            <li><Link to='/dashboard'>Dashboard</Link></li>
             <li>
               <details>
                 <summary>Admin</summary>

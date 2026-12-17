@@ -138,8 +138,8 @@ const data = {
       ),
     },
     {
-      title: "Search",
-      url: "#",
+      title: "We View",
+      url: "/",
       icon: (
         <SearchIcon
         />
