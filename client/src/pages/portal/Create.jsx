@@ -1,5 +1,4 @@
 import { Button } from "@/components/ui/button"
-import { Checkbox } from "@/components/ui/checkbox"
 import {
   Field,
   FieldDescription,
@@ -10,146 +9,107 @@ import {
   FieldSet,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
-
-
-const months = [
-  { label: "MM", value: null },
-  { label: "01", value: "01" },
-  { label: "02", value: "02" },
-  { label: "03", value: "03" },
-  { label: "04", value: "04" },
-  { label: "05", value: "05" },
-  { label: "06", value: "06" },
-  { label: "07", value: "07" },
-  { label: "08", value: "08" },
-  { label: "09", value: "09" },
-  { label: "10", value: "10" },
-  { label: "11", value: "11" },
-  { label: "12", value: "12" },
-]
-
-const years = [
-  { label: "YYYY", value: null },
-  { label: "2024", value: "2024" },
-  { label: "2025", value: "2025" },
-  { label: "2026", value: "2026" },
-  { label: "2027", value: "2027" },
-  { label: "2028", value: "2028" },
-  { label: "2029", value: "2029" },
-]
+import { Checkbox } from "@/components/ui/checkbox"
+import { useState } from "react"
+import axios from 'axios'
 
 export default function Create() {
+
+  const [fileName, setFileName] = useState("")
+  const [file, setFile] = useState(null)
+  const [fileDescription, setFileDescription] = useState("")
+
+  const uploadHandler = async (e) => {
+    e.preventDefault();
+    try {
+      const formData = new FormData();
+      formData.append("fileName", fileName)
+      formData.append("fileDescription", fileDescription)
+      formData.append("file", file)
+      const response = await axios.post('http://localhost:3000/craeteFile', formData)
+
+      console.log(response);
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
+
   return (
-    <div className="w-full max-w-md">
-      <form>
+    <div className="w-full max-w-md p-5">
+      <form encType="multipart/form-data" onSubmit={uploadHandler}>
         <FieldGroup>
           <FieldSet>
-            <FieldLegend>Payment Method</FieldLegend>
+            <FieldLegend>Upload Files</FieldLegend>
             <FieldDescription>
-              All transactions are secure and encrypted
+              Select and upload your documents or images.
             </FieldDescription>
+
             <FieldGroup>
               <Field>
-                <FieldLabel htmlFor="checkout-7j9-card-name-43j">
-                  Name on Card
+                <FieldLabel htmlFor="file-title">
+                  File Title
                 </FieldLabel>
                 <Input
-                  id="checkout-7j9-card-name-43j"
-                  placeholder="Evil Rabbit"
-                  required
+                  id="file-title"
+                  placeholder="Enter file title" value={fileName} onChange={(e) => setFileName(e.target.value)}
                 />
               </Field>
+
               <Field>
-                <FieldLabel htmlFor="checkout-7j9-card-number-uw1">
-                  Card Number
+                <FieldLabel htmlFor="file-description">
+                  Description
                 </FieldLabel>
                 <Input
-                  id="checkout-7j9-card-number-uw1"
-                  placeholder="1234 5678 9012 3456"
+                  id="file-description"
+                  placeholder="Enter file description" value={fileDescription} onChange={(e) => setFileDescription(e.target.value)}
+                />
+              </Field>
+
+              <Field>
+                <FieldLabel htmlFor="file-upload">
+                  Choose File
+                </FieldLabel>
+                <Input
+                  id="file-upload"
+                  type="file"
                   required
+                  value={file} onChange={(e) => setFile(e.target.files)}
                 />
                 <FieldDescription>
-                  Enter your 16-digit card number
+                  Select a file from your device.
                 </FieldDescription>
               </Field>
-              <div className="grid grid-cols-3 gap-4">
-                <Field>
-                  <FieldLabel htmlFor="checkout-exp-month-ts6">
-                    Month
-                  </FieldLabel>
-                  <Select items={months}>
-                    <SelectTrigger id="checkout-exp-month-ts6">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectGroup>
-                        {months.map((item) => (
-                          <SelectItem key={item.value} value={item.value}>
-                            {item.label}
-                          </SelectItem>
-                        ))}
-                      </SelectGroup>
-                    </SelectContent>
-                  </Select>
-                </Field>
-                <Field>
-                  <FieldLabel htmlFor="checkout-7j9-exp-year-f59">
-                    Year
-                  </FieldLabel>
-                  <Select items={years}>
-                    <SelectTrigger id="checkout-7j9-exp-year-f59">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectGroup>
-                        {years.map((item) => (
-                          <SelectItem key={item.value} value={item.value}>
-                            {item.label}
-                          </SelectItem>
-                        ))}
-                      </SelectGroup>
-                    </SelectContent>
-                  </Select>
-                </Field>
-                <Field>
-                  <FieldLabel htmlFor="checkout-7j9-cvv">CVV</FieldLabel>
-                  <Input id="checkout-7j9-cvv" placeholder="123" required />
-                </Field>
-              </div>
+
             </FieldGroup>
           </FieldSet>
+
           <FieldSeparator />
+
           <FieldSet>
-            <FieldLegend>Billing Address</FieldLegend>
+            <FieldLegend>Upload Preferences</FieldLegend>
             <FieldDescription>
-              The billing address associated with your payment method
+              Configure your file upload preferences.
             </FieldDescription>
-            <FieldGroup>
-              <Field orientation="horizontal">
-                <Checkbox
-                  id="checkout-7j9-same-as-shipping-wgm"
-                  defaultChecked
-                />
-                <FieldLabel
-                  htmlFor="checkout-7j9-same-as-shipping-wgm"
-                  className="font-normal"
-                >
-                  Same as shipping address
-                </FieldLabel>
-              </Field>
-            </FieldGroup>
+
+            <Field orientation="horizontal">
+              <Checkbox
+                id="public-file"
+                defaultChecked={false}
+              />
+              <FieldLabel
+                htmlFor="public-file"
+                className="font-normal"
+              >
+                Make files publicly accessible
+              </FieldLabel>
+            </Field>
           </FieldSet>
 
           <Field orientation="horizontal">
-            <Button type="submit">Submit</Button>
+            <Button type="submit">
+              Upload Files
+            </Button>
             <Button variant="outline" type="button">
               Cancel
             </Button>
