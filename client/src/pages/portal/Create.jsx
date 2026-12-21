@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input"
 import { Checkbox } from "@/components/ui/checkbox"
 import { useState } from "react"
 import axios from 'axios'
+import toast from 'react-hot-toast'
 
 export default function Create() {
 
@@ -29,6 +30,7 @@ export default function Create() {
       const response = await axios.post('http://localhost:3000/createFile', formData)
 
       console.log(response.data.message);
+      toast.success(response.data.message)
     } catch (error) {
       console.log(error);
     }
