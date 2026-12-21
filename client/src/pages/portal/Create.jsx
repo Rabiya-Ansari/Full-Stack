@@ -26,9 +26,9 @@ export default function Create() {
       formData.append("fileName", fileName)
       formData.append("fileDescription", fileDescription)
       formData.append("file", file)
-      const response = await axios.post('http://localhost:3000/craeteFile', formData)
+      const response = await axios.post('http://localhost:3000/createFile', formData)
 
-      console.log(response);
+      console.log(response.data.message);
     } catch (error) {
       console.log(error);
     }
@@ -74,7 +74,7 @@ export default function Create() {
                   id="file-upload"
                   type="file"
                   required
-                  value={file} onChange={(e) => setFile(e.target.files)}
+                  onChange={(e) => setFile(e.target.files[0])}
                 />
                 <FieldDescription>
                   Select a file from your device.
